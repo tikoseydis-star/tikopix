@@ -28,6 +28,9 @@ function languageRedirects() {
 const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   images: {
+    // Resize on Sanity/Unsplash CDNs, not on Netlify (saves the free plan credits)
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
       // Demo seed imagery only. Replaced as soon as the Studio has real content.

@@ -14,7 +14,9 @@ import "../globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tikopix.com";
 
-export const dynamicParams = false;
+// No dynamicParams = false: on Netlify the build-time page list can be lost (e.g. after a
+// credit pause), which turned every page into a 404; new Studio projects also need to render
+// without a redeploy. The layout still 404s any language other than fr/en.
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }

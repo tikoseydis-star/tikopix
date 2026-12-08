@@ -22,7 +22,7 @@ const client = sanityConfigured
 async function query<T>(q: string, params: Record<string, unknown> = {}): Promise<T | null> {
   if (!client) return null;
   try {
-    return await client.fetch<T>(q, params, { next: { revalidate: 60, tags: ["sanity"] } });
+    return await client.fetch<T>(q, params, { next: { revalidate: 86400, tags: ["sanity"] } });
   } catch (err) {
     console.error("[content] Sanity query failed, using seed content", err);
     return null;

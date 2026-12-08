@@ -6,7 +6,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { getCategories, getSettings } from "@/lib/content";
 import { getDict, localizedMeta, pageLang } from "@/lib/page-lang";
 
-export const revalidate = 60;
+// Rebuilt once a day; the Studio webhook (/api/revalidate) refreshes instantly on every Publish
+export const revalidate = 86400;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const lang = await pageLang(params);

@@ -10,7 +10,8 @@ import { locales } from "@/lib/i18n";
 import { getDict, localizedMeta, pageLang } from "@/lib/page-lang";
 import type { Img } from "@/lib/types";
 
-export const revalidate = 60;
+// Rebuilt once a day; the Studio webhook (/api/revalidate) refreshes instantly on every Publish
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   const perLang = await Promise.all(locales.map(async (lang) => (await getProjects(lang)).map((p) => ({ lang, slug: p.slug }))));
